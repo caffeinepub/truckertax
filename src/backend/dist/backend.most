@@ -1,0 +1,104 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type EntryId__144056575 = Nat;
+type ExternalBlob__246066408 = Blob;
+type FuelEntry__335023501 =
+  {
+    cost : Float;
+    date : Timestamp__301639476;
+    gallons : Float;
+    id : EntryId__144056575;
+    location : Text;
+    owner : UserId__158757552;
+    receiptBlob : ?ExternalBlob__246066408;
+    taxYear : TaxYear__1041231735
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type MaintenanceCategory__1050435833 =
+  {#bodyWork; #brakes; #electrical; #engine; #other; #tires; #transmission};
+type MaintenanceEntry__704871846 =
+  {
+    amount : Float;
+    category : MaintenanceCategory__1050435833;
+    date : Timestamp__301639476;
+    description : Text;
+    id : EntryId__144056575;
+    owner : UserId__158757552;
+    receiptBlob : ?ExternalBlob__246066408;
+    taxYear : TaxYear__1041231735
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type MealEntry__1064460383 =
+  {
+    amount : Float;
+    date : Timestamp__301639476;
+    id : EntryId__144056575;
+    location : Text;
+    owner : UserId__158757552;
+    receiptBlob : ?ExternalBlob__246066408;
+    taxYear : TaxYear__1041231735
+  };
+type MileageEntry__492480403 =
+  {
+    date : Timestamp__301639476;
+    endOdometer : Nat;
+    id : EntryId__144056575;
+    owner : UserId__158757552;
+    purpose : Text;
+    receiptBlob : ?ExternalBlob__246066408;
+    startOdometer : Nat;
+    taxYear : TaxYear__1041231735
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type TaxYear__1041231735 = Nat;
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserProfile__446616884 = {name : Text; taxYear : TaxYear__1041231735};
+type UserRole__1054455867 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable fuelEntries :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?FuelEntry__335023501]];
+      var elementIndex : Nat__490723111
+    };
+  stable maintenanceEntries :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?MaintenanceEntry__704871846]];
+      var elementIndex : Nat__490723111
+    };
+  stable mealEntries :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?MealEntry__1064460383]];
+      var elementIndex : Nat__490723111
+    };
+  stable mileageEntries :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?MileageEntry__492480403]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextExpenseId : {var value : Nat};
+  stable var nextExpenseIdValue : Nat;
+  stable userProfiles :
+    {
+      var root : Node__46230540<UserId__158757552, UserProfile__446616884>;
+      var size : Nat__490723111
+    }
+};

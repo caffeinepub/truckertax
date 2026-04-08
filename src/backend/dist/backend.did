@@ -1,0 +1,149 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type YtdSummary = 
+ record {
+   fuelExpenseCents: nat;
+   maintenanceExpenseCents: nat;
+   mealExpenseCents: nat;
+   mileageDeductionCents: nat;
+   taxYear: TaxYear;
+   totalExpenseCents: nat;
+   totalMiles: nat;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   name: text;
+   taxYear: TaxYear;
+ };
+type UserId = principal;
+type Timestamp = int;
+type TaxYear = nat;
+type TaxSummary = 
+ record {
+   fuelExpenseCents: nat;
+   maintenanceExpenseCents: nat;
+   mealExpenseCents: nat;
+   mileageDeductionCents: nat;
+   taxYear: TaxYear;
+   totalDeductionCents: nat;
+ };
+type MileageEntryView = 
+ record {
+   date: Timestamp;
+   deductionCents: nat;
+   endOdometer: nat;
+   id: EntryId;
+   miles: nat;
+   purpose: text;
+   receiptBlob: opt ExternalBlob;
+   startOdometer: nat;
+   taxYear: TaxYear;
+ };
+type MealEntryView = 
+ record {
+   amount: float64;
+   date: Timestamp;
+   id: EntryId;
+   location: text;
+   receiptBlob: opt ExternalBlob;
+   taxYear: TaxYear;
+ };
+type MaintenanceEntryView = 
+ record {
+   amount: float64;
+   category: MaintenanceCategory;
+   date: Timestamp;
+   description: text;
+   id: EntryId;
+   receiptBlob: opt ExternalBlob;
+   taxYear: TaxYear;
+ };
+type MaintenanceCategory = 
+ variant {
+   bodyWork;
+   brakes;
+   electrical;
+   engine;
+   other;
+   tires;
+   transmission;
+ };
+type FuelEntryView = 
+ record {
+   cost: float64;
+   date: Timestamp;
+   gallons: float64;
+   id: EntryId;
+   location: text;
+   receiptBlob: opt ExternalBlob;
+   taxYear: TaxYear;
+ };
+type ExternalBlob = blob;
+type EntryId = nat;
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addFuelEntry: (date: Timestamp, gallons: float64, cost: float64, location:
+   text, taxYear: TaxYear, receiptBlob: opt ExternalBlob) -> (EntryId);
+  addMaintenanceEntry: (date: Timestamp, category: MaintenanceCategory,
+   amount: float64, description: text, taxYear: TaxYear, receiptBlob:
+   opt ExternalBlob) -> (EntryId);
+  addMealEntry: (date: Timestamp, amount: float64, location: text, taxYear:
+   TaxYear, receiptBlob: opt ExternalBlob) -> (EntryId);
+  addMileageEntry: (date: Timestamp, startOdometer: nat, endOdometer: 
+   nat, purpose: text, taxYear: TaxYear, receiptBlob: opt ExternalBlob) ->
+   (EntryId);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  deleteFuelEntry: (id: EntryId) -> (bool);
+  deleteMaintenanceEntry: (id: EntryId) -> (bool);
+  deleteMealEntry: (id: EntryId) -> (bool);
+  deleteMileageEntry: (id: EntryId) -> (bool);
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getFuelEntries: (taxYear: opt TaxYear) -> (vec FuelEntryView) query;
+  getMaintenanceEntries: (taxYear: opt TaxYear) ->
+   (vec MaintenanceEntryView) query;
+  getMealEntries: (taxYear: opt TaxYear) -> (vec MealEntryView) query;
+  getMileageEntries: (taxYear: opt TaxYear) -> (vec MileageEntryView) query;
+  getTaxSummary: (taxYear: TaxYear) -> (TaxSummary) query;
+  getUserProfile: (user: UserId) -> (opt UserProfile) query;
+  getYtdSummary: (taxYear: TaxYear) -> (YtdSummary) query;
+  isCallerAdmin: () -> (bool) query;
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  updateFuelEntry: (id: EntryId, date: Timestamp, gallons: float64, cost:
+   float64, location: text, taxYear: TaxYear, receiptBlob:
+   opt ExternalBlob) -> (bool);
+  updateMaintenanceEntry: (id: EntryId, date: Timestamp, category:
+   MaintenanceCategory, amount: float64, description: text, taxYear: 
+   TaxYear, receiptBlob: opt ExternalBlob) -> (bool);
+  updateMealEntry: (id: EntryId, date: Timestamp, amount: float64, location:
+   text, taxYear: TaxYear, receiptBlob: opt ExternalBlob) -> (bool);
+  updateMileageEntry: (id: EntryId, date: Timestamp, startOdometer: nat,
+   endOdometer: nat, purpose: text, taxYear: TaxYear, receiptBlob:
+   opt ExternalBlob) -> (bool);
+}

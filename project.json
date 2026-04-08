@@ -1,0 +1,21 @@
+{
+  "overview": "A tax preparation assistant for truck drivers to log business expenses, track deductions, and generate annual tax summaries.",
+  "features": [
+    "Expense tracking for mileage, fuel, maintenance, and meals",
+    "Automatic mileage deduction calculation at IRS rate",
+    "Dashboard with year-to-date totals and category breakdowns",
+    "Receipt image uploads attached to expenses",
+    "Annual tax summary report with itemized deductions",
+    "Secure login to persist records across sessions"
+  ],
+  "category": "productivity",
+  "tags": [
+    "taxes",
+    "trucking",
+    "expense-tracking",
+    "deductions",
+    "mileage",
+    "owner-operator"
+  ],
+  "last_updated": "2026-04-08T23:03:16.294Z"
+}
